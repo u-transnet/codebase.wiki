@@ -20,6 +20,7 @@ cd boost_1_57_0/
 ./bootstrap.sh "--prefix=$BOOST_ROOT"  
 ./b2 install  
 
+cd ../bitshares-2  
 cmake -DBOOST_ROOT="$BOOST_ROOT" -DCMAKE_BUILD_TYPE=Release .  
 make witness_node  
 
