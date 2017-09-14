@@ -14,7 +14,7 @@ sudo apt-get install autotools-dev build-essential \
 wget -c 'http://sourceforge.net/projects/boost/files/boost/1.57.0/boost_1_57_0.tar.bz2/download'\  
      -O boost_1_57_0.tar.bz2  
 sha256sum boost_1_57_0.tar.bz2  
-# "910c8c022a33ccec7f088bd65d4f14b466588dda94ba2124e78b8c57db264967"  
+\# "910c8c022a33ccec7f088bd65d4f14b466588dda94ba2124e78b8c57db264967"  
 tar xjf boost_1_57_0.tar.bz2  
 cd boost_1_57_0/  
 ./bootstrap.sh "--prefix=$BOOST_ROOT"  
