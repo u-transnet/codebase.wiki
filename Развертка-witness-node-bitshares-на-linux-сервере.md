@@ -24,6 +24,9 @@ cd ../bitshares-2
 cmake -DBOOST_ROOT="$BOOST_ROOT" -DCMAKE_BUILD_TYPE=Release .  
 make witness_node  
 
+\# RPC interface  
 ./programs/witness_node/witness_node --rpc-endpoint="0.0.0.0:8090"  
 \# "localhost:8090"  
 
+sudo apt-get update  
+sudo apt-get install supervisor  
