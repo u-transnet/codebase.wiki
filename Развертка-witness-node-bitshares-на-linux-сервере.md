@@ -30,3 +30,11 @@ make witness_node
 
 sudo apt-get update  
 sudo apt-get install supervisor  
+cd /etc/supervisor/conf.d  
+sudo nano sudo nano bitshares_node.conf  
+[program:bitshares_node]  
+command=/home/pma/bitshares_witness_node/bitshares-2/programs/witness_node/witness_node --rpc-endpoint="0.0.0.0:8090"  
+stdout_logfile=/var/log/supervisor/bitshares_node.log  
+autostart=false  
+autorestart=true  
+numprocs=1  
