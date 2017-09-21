@@ -44,3 +44,9 @@ sudo supervisorctl update
 sudo supervisorctl start bitshares_node 
 sudo supervisorctl status  
 sudo supervisorctl stop bitshares_node  
+
+git fetch  
+git checkout <version>  
+git submodule update --init --recursive  
+cmake .  
+make witness_node  
