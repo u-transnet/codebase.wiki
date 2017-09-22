@@ -35,10 +35,13 @@ sudo nano sudo nano bitshares_node.conf
  
 [program:bitshares_node]  
 command=/home/pma/bitshares_witness_node/bitshares-2/programs/witness_node/witness_node --rpc-endpoint="0.0.0.0:8090"  
-stdout_logfile=/var/log/supervisor/bitshares_node.log  
+directory=/home/pma/bitshares_witness_node/bitshares-2  
+stdout_logfile=/var/log/supervisor/bitshares_node_out.log  
+stderr_logfile=/var/log/supervisor/bitshares_node_err.log   
 autostart=false  
 autorestart=true  
 numprocs=1  
+user=pma  
 
 sudo supervisorctl update   
 sudo supervisorctl start bitshares_node 
