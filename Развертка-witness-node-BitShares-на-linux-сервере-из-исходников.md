@@ -72,23 +72,38 @@ make witness_node
 ```
 Мы открыли порт 8090 и теперь он доступен через Интернет (за исключением ситуаций, связанных с router/firewall). Если вы хотите оставить его доступным только локально с данной машины, следует использовать `"localhost:8090"`.
 Стоит учитывать, что понадобится некоторое время, чтобы ваша нода синхронизировалась с сетью.
-## DRAFT 
-sudo apt-get update  
-sudo apt-get install supervisor  
-cd /etc/supervisor/conf.d  
-sudo nano sudo nano bitshares_node.conf 
- 
-[program:bitshares_node]  
-command=/home/pma/bitshares_witness_node/bitshares-2/programs/witness_node/witness_node --rpc-endpoint="0.0.0.0:8090"  
-directory=/home/pma/bitshares_witness_node/bitshares-2  
-stdout_logfile=/var/log/supervisor/bitshares_node_out.log  
-stderr_logfile=/var/log/supervisor/bitshares_node_err.log   
-autostart=false  
-autorestart=true  
-numprocs=1  
-user=pma  
-
-sudo supervisorctl update   
-sudo supervisorctl start bitshares_node 
-sudo supervisorctl status  
-sudo supervisorctl stop bitshares_node  
+### Стабильность ноды и supervisor
+Ноду рекомендуется запускать из под screen или tmux, чтобы она продолжала работать по завершению сессии. Но лучше всего доверить контроль над ней утилите supervisor.
+Для начала следует установить ее:
+```
+sudo apt-get update
+sudo apt-get install supervisor
+```
+Затем нужно добавить файл конфигурации supervisor для нашей ноды:
+```
+cd /etc/supervisor/conf.d
+sudo nano sudo nano bitshares_node.conf
+```
+Файл следует дополнить следующим содержимым:
+```
+[program:bitshares_node]
+command=/home/<user>/bitshares_witness_node/bitshares-2/programs/witness_node/witness_node --rpc-endpoint="0.0.0.0:8090"
+directory=/home/<user>/bitshares_witness_node/bitshares-2
+stdout_logfile=/var/log/supervisor/bitshares_node_out.log
+stderr_logfile=/var/log/supervisor/bitshares_node_err.log
+autostart=false
+autorestart=true
+numprocs=1
+user=<user>
+```
+Стоит учитывать, что `<user>` нужно заменить на имя пользователя от которого собиралась нода. Если вы понимаете, что делаете, следует указать необходимого вам пользователя для запуска и корректные пути к собранной ноде.
+После того, как файл конфигурации создан и корректно заполнен, следует сказать supervisor об этом.
+```
+sudo supervisorctl update
+```
+Далее мы можем запускать, проверять статус и останавливать ноду следующими командами:
+```
+sudo supervisorctl start bitshares_node
+sudo supervisorctl status
+sudo supervisorctl stop bitshares_node
+```
