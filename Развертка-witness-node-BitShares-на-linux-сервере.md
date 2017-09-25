@@ -1,0 +1,68 @@
+1. Для начала подтянем исходники из репозитория на GitHub и все необходимые подмодули при помощи git.
+    ```
+    git clone https://github.com/bitshares/bitshares-2
+    cd bitshares-2
+    git submodule update --init --recursive
+    ```
+2. Далее понадобится установить все необходимые зависимости для чистой установки на Ubuntu 14.04 LTS.
+    ```
+    sudo apt-get update
+    sudo apt-get install gcc-4.9 g++-4.9 cmake make \
+                         libbz2-dev libdb++-dev libdb-dev \
+                         libssl-dev openssl libreadline-dev \
+                         autoconf libtool git
+    ```
+3. Для сборки ноды нам потребуется библиотека Boost версии 1.57.0.  
+В связи с тем, что с Ubuntu 15.04 поставляется слишком старая версия данной библиотеки, её придется установить руками. Стоит заметить, что Boost 1.58.0 требует C++14 в связи с чем не может быть собран на Ubuntu LTS.
+    ```
+    export BOOST_ROOT=$HOME/opt/boost_1_57_0
+    sudo apt-get update
+    sudo apt-get install autotools-dev build-essential \
+                         g++ libbz2-dev libicu-dev python-dev
+    wget -c 'http://sourceforge.net/projects/boost/files/boost/1.57.0/boost_1_57_0.tar.bz2/download'\
+         -O boost_1_57_0.tar.bz2
+    sha256sum boost_1_57_0.tar.bz2
+    # "910c8c022a33ccec7f088bd65d4f14b466588dda94ba2124e78b8c57db264967"
+    tar xjf boost_1_57_0.tar.bz2
+    cd boost_1_57_0/
+    ./bootstrap.sh "--prefix=$BOOST_ROOT"
+    ./b2 install
+    ```
+    Команда `sha256sum boost_1_57_0.tar.bz2` служит для проверки валидности скачанного архива, ее вывод должен совпадать с содержимым следующей закомментированной строки.  
+
+**DRAFT**  
+
+4. Далее  
+cd ../bitshares-2  
+cmake -DBOOST_ROOT="$BOOST_ROOT" -DCMAKE_BUILD_TYPE=Release .  
+make witness_node  
+
+\# RPC interface  
+./programs/witness_node/witness_node --rpc-endpoint="0.0.0.0:8090"  
+\# "localhost:8090"  
+
+sudo apt-get update  
+sudo apt-get install supervisor  
+cd /etc/supervisor/conf.d  
+sudo nano sudo nano bitshares_node.conf 
+ 
+[program:bitshares_node]  
+command=/home/pma/bitshares_witness_node/bitshares-2/programs/witness_node/witness_node --rpc-endpoint="0.0.0.0:8090"  
+directory=/home/pma/bitshares_witness_node/bitshares-2  
+stdout_logfile=/var/log/supervisor/bitshares_node_out.log  
+stderr_logfile=/var/log/supervisor/bitshares_node_err.log   
+autostart=false  
+autorestart=true  
+numprocs=1  
+user=pma  
+
+sudo supervisorctl update   
+sudo supervisorctl start bitshares_node 
+sudo supervisorctl status  
+sudo supervisorctl stop bitshares_node  
+
+git fetch  
+git checkout <version>  
+git submodule update --init --recursive  
+cmake .  
+make witness_node  
