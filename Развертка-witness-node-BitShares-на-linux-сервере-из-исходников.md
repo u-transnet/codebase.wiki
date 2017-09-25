@@ -37,6 +37,17 @@
     make witness_node
     ```
     Стоит отметить, что переменная окружения $BOOST_ROOT должна указывать ваш на путь установки boost в случае, если вы установили его самостоятельно.  
+### Обновление ноды
+Для того, чтобы обновить вашу ноду, нужно выполнить следующие команды:  
+```
+cd ~/bitshares-2
+git fetch
+git checkout <version>
+git submodule update --init --recursive
+cmake .
+make witness_node
+```
+`cd ~/bitshares-2` может отличаться в зависимости от того, по какому пути вы собирали свою ноду.
 ### Запуск ноды
 
 ### DRAFT
@@ -65,9 +76,3 @@ sudo supervisorctl update
 sudo supervisorctl start bitshares_node 
 sudo supervisorctl status  
 sudo supervisorctl stop bitshares_node  
-
-git fetch  
-git checkout <version>  
-git submodule update --init --recursive  
-cmake .  
-make witness_node  
