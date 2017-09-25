@@ -107,3 +107,5 @@ sudo supervisorctl start bitshares_node
 sudo supervisorctl status
 sudo supervisorctl stop bitshares_node
 ```
+## Включение генерации блоков
+...
