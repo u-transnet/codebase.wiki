@@ -70,10 +70,8 @@ make witness_node
 ```
 ./programs/witness_node/witness_node --rpc-endpoint="0.0.0.0:8090"
 ```
-This will open port 8090 and make it available over the internet (unless you run behind a router/firewall). If you want it to be open for your machine only, replace 0.0.0.0 by localhost.
-Note, that the full node needs to synchronize the blockchain with the network first, which may take a few minutes.
-\# RPC interface  
-\# "localhost:8090" 
+Мы открыли порт 8090 и теперь он доступен через Интернет (за исключением ситуаций, связанных с router/firewall). Если вы хотите оставить его доступным только локально с данной машины, следует использовать `"localhost:8090"`.
+Стоит учитывать, что понадобится некоторое время, чтобы ваша нода синхронизировалась с сетью.
 ## DRAFT 
 sudo apt-get update  
 sudo apt-get install supervisor  
