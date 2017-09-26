@@ -111,4 +111,4 @@ sudo supervisorctl stop bitshares_node
 ...
 
 ***
-[Оригинальный мануал](http://docs.bitshares.org/bitshares/tutorials/full-node-usage.html)
+[Оригинальный туториал на английском](http://docs.bitshares.org/bitshares/tutorials/full-node-usage.html)
