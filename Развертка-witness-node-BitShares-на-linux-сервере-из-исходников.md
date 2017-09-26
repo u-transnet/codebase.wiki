@@ -109,3 +109,6 @@ sudo supervisorctl stop bitshares_node
 ```
 ## Включение генерации блоков
 ...
+
+***
+[Оригинальный мануал](http://docs.bitshares.org/bitshares/tutorials/full-node-usage.html)
