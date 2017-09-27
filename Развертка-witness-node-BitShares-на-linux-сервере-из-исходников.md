@@ -116,12 +116,13 @@ sudo supervisorctl stop bitshares_node
 * `witness-id`
 * `private-key` - пара из публичного ключа и приватного ключа кошелька
 
-Параметр witness-id можно получить следующим образом:
+Параметр `witness-id` и публичный ключ можно получить следующим образом:
 ```
 >>> get_witness <accountname>
 {
   [...]
   "id": "1.6.10",
+  "signing_key": "GPH7vQ7GmRSJfDHxKdBmWMeDMFENpmHWKn99J457BNApiX1T5TNM8",
   [...]
 }
 ```
