@@ -115,6 +115,23 @@ sudo supervisorctl stop bitshares_node
 Для того, чтобы нода могла генерировать блоки, нужно добавить два параметра в ее конфигурацию:
 * `witness-id`
 * `private-key` - пара из публичного ключа и приватного ключа кошелька
+Параметр witness-id можно получить следующим образом:
+```
+>>> get_witness <accountname>
+{
+  [...]
+  "id": "1.6.10",
+  [...]
+}
+```
+Соответственно в конфигурации задается:
+```
+witness-id = "1.6.10"
+```
+Приватные ключи можно экспортировать из большинства кошельков `dump_private_keys`, в конфигурации они выглядят примерно так:
+```
+private-key = ["BTS7vQ7GmRSJfDHxKdBmWMeDMFENpmHWKn99J457BNApiX1T5TNM8","5JGi7DM7J8fSTizZ4D9roNgd8dUc5pirUe9taxYCUUsnvQ4zCaQ"]
+```
 ## Draft
 * This will open the port 8090 for global queries only. Since the witness node only maintains the blockchain and (unless you are an actively block producing witness) no private keys are involved, it is safe to expose your witness to the internet.
 * When restarting the witness node, it may be required to append the –replay-blockchain parameter to regenerate the local (in-memory) blockchain state.
