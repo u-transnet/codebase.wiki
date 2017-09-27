@@ -115,7 +115,7 @@ sudo supervisorctl stop bitshares_node
 Для того, чтобы нода могла генерировать блоки, нужно добавить два параметра в ее конфигурацию:
 * `witness-id`
 * `private-key` - пара из публичного ключа и приватного ключа кошелька
-Параметр witness-id можно получить следующим образом:
+    Параметр witness-id можно получить следующим образом:
 ```
 >>> get_witness <accountname>
 {
@@ -128,7 +128,7 @@ sudo supervisorctl stop bitshares_node
 ```
 witness-id = "1.6.10"
 ```
-Приватные ключи можно экспортировать из большинства кошельков `dump_private_keys`, в конфигурации они выглядят примерно так:
+Приватные ключи можно экспортировать из большинства кошельков (например `dump_private_keys`), в конфигурации они выглядят примерно так:
 ```
 private-key = ["BTS7vQ7GmRSJfDHxKdBmWMeDMFENpmHWKn99J457BNApiX1T5TNM8","5JGi7DM7J8fSTizZ4D9roNgd8dUc5pirUe9taxYCUUsnvQ4zCaQ"]
 ```
