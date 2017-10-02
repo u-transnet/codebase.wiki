@@ -80,7 +80,7 @@
 8. Выполните настройку white_list и black_list для вашего asset выполнив скрипт с вашими значениями для 
    whitelist_authorities, blacklist_authorities, whitelist_markets, blacklist_markets. При этом очень выжно 
    передавать структуру [assert_options](http://docs.bitshares.org/integration/market-
-   whitelist.html#structgraphene_1_1chain_1_1asset__options) целиком скопированную из метода [get_asset](http://docs.bitshares.org/integration/often-used-calls.html#classgraphene_1_1wallet_1_1wallet__api_1a12dcc7308bd4277d83f62ebcdbe51596)
+   whitelist.html#structgraphene_1_1chain_1_1asset__options) целиком скопированную из ответа метода get_asset.
    Пример скрипта:
    ```
    update_asset TESTDEV null {"max_supply": 100000000,"market_fee_percent": 0,"max_market_fee": 
