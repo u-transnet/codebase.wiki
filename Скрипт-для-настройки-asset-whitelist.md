@@ -86,10 +86,10 @@
    ["1.2.3973"],"blacklist_authorities": ["1.2.3977"],"whitelist_markets": [],"blacklist_markets": 
    [],"description": "{\"main\":\"\",\"market\":\"\"}","extensions": []} true
    ``` 
-### Примечания
+## Примечания
 На момент 03.10.2017 существует [баг](https://github.com/bitshares/bitshares-core/issues/314) с ssl в cli_wallet в macOS Sierra и Windows - не получается подключиться к public testnet. В Linux такой проблемы нет.
 ***
-### Источники и полезные статьи
+## Источники и полезные статьи
 1. Оригинальный [туториал](http://docs.bitshares.org/testnet/public-testnet-howto.html) public testnet.
 2. [Хак](https://bitsharestalk.org/index.php/topic,21079.15.html) с обходом ошибки импорта private_key в cli_wallet.
 3. Оригинальный [туториал](http://docs.bitshares.org/integration/asset-whitelist.html) для настройки while/black list для asset.
