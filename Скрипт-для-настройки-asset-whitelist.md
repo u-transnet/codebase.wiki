@@ -53,11 +53,24 @@
    #define FC_GIT_REVISION_UNIX_TIMESTAMP 1496617993
    ```
    Выполните снова make и процесс сборки начнется с места ошибки.
-
-***
+4. Запустите cli_wallet указав адрес ноды и chain_id для public_testnet в параметрах:
+   ```
+   ./programs/cli_wallet/cli_wallet -s wss://node.testnet.bitshares.eu --chain-id 
+   39f5e2ede1f8bc1a3a54a7914414e3779e33193f1f5693510e73cb7a87617447
+   ```
+   Введите пароль для сессии (произвольно) и разблокируйте кошелек:
+   ```
+   new >>> set_password qwerty12345
+   locked >>> unlock qwerty12345
+   ```
+5. Выполните настройку white_list и black_list для вашего asset:
+   Необходимо импортировать в cli_wallet private_key от аккаутна (в конкретном случае testdev2) выпустившего 
+   asset.
+   ```
+   unlocked >>> import_key testdev2 5KaGGE48B1Cdc6cr1LYPaDfPmo9Mhu2pT9NwtdXEdzhYrhfEhXA
+   ```
 ### Примечания
-На момент 03.10.2017 существует [баг](https://github.com/bitshares/bitshares-core/issues/314) с ssl в cli_wallet в macOS Sierra и Windows - не получается подключиться к public testnet.
-
+На момент 03.10.2017 существует [баг](https://github.com/bitshares/bitshares-core/issues/314) с ssl в cli_wallet в macOS Sierra и Windows - не получается подключиться к public testnet. В Linux такой проблемы нет.
 ***
 ### Источники и полезные статьи
 1. [Оригинальный туториал](http://docs.bitshares.org/testnet/public-testnet-howto.html)
