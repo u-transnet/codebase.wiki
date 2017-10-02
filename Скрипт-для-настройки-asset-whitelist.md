@@ -72,15 +72,24 @@
    new >>> set_password qwerty12345
    locked >>> unlock qwerty12345
    ```
-6. Выполните настройку white_list и black_list для вашего asset:
-   Необходимо импортировать в cli_wallet private_key от аккаутна (в конкретном случае testdev2) выпустившего 
-   asset.
+6. Необходимо импортировать в cli_wallet private_key от аккаутна (в конкретном случае testdev2) выпустившего 
+   asset:
    ```
    unlocked >>> import_key testdev2 5KaGGE48B1Cdc6cr1LYPaDfPmo9Mhu2pT9NwtdXEdzhYrhfEhXA
    ```
+7. Выполните настройку white_list и black_list для вашего asset выполнив скрипт с вашими значениями для 
+   whitelist_authorities, blacklist_authorities, whitelist_markets, blacklist_markets. Пример скрипта:
+   ```
+   update_asset TESTDEV null {"max_supply": 100000000,"market_fee_percent": 0,"max_market_fee": 
+   2,"issuer_permissions": 79,"flags": 2,"core_exchange_rate": {"base": {"amount": 100000,"asset_id": 
+   "1.3.0"},"quote": {"amount": 100000,"asset_id": "1.3.362"}},"whitelist_authorities":
+   ["1.2.3973"],"blacklist_authorities": ["1.2.3977"],"whitelist_markets": [],"blacklist_markets": 
+   [],"description": "{\"main\":\"\",\"market\":\"\"}","extensions": []} true
+   ``` 
 ### Примечания
 На момент 03.10.2017 существует [баг](https://github.com/bitshares/bitshares-core/issues/314) с ssl в cli_wallet в macOS Sierra и Windows - не получается подключиться к public testnet. В Linux такой проблемы нет.
 ***
 ### Источники и полезные статьи
-1. [Оригинальный туториал](http://docs.bitshares.org/testnet/public-testnet-howto.html)
+1. Оригинальный [туториал](http://docs.bitshares.org/testnet/public-testnet-howto.html) public testnet.
 2. [Хак](https://bitsharestalk.org/index.php/topic,21079.15.html) с обходом ошибки импорта private_key в cli_wallet.
+3. Оригинальный [туториал](http://docs.bitshares.org/integration/asset-whitelist.html) для настройки while/black list для asset.
