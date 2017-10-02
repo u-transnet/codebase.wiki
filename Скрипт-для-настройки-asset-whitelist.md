@@ -78,14 +78,17 @@
    unlocked >>> import_key testdev2 5KaGGE48B1Cdc6cr1LYPaDfPmo9Mhu2pT9NwtdXEdzhYrhfEhXA
    ```
 8. Выполните настройку white_list и black_list для вашего asset выполнив скрипт с вашими значениями для 
-   whitelist_authorities, blacklist_authorities, whitelist_markets, blacklist_markets. Пример скрипта:
+   whitelist_authorities, blacklist_authorities, whitelist_markets, blacklist_markets. При этом очень выжно 
+   передавать структуру [assert_options](http://docs.bitshares.org/integration/market-
+   whitelist.html#structgraphene_1_1chain_1_1asset__options) целиком скопированную из метода [get_asset](http://docs.bitshares.org/integration/often-used-calls.html#classgraphene_1_1wallet_1_1wallet__api_1a12dcc7308bd4277d83f62ebcdbe51596)
+   Пример скрипта:
    ```
    update_asset TESTDEV null {"max_supply": 100000000,"market_fee_percent": 0,"max_market_fee": 
    2,"issuer_permissions": 79,"flags": 2,"core_exchange_rate": {"base": {"amount": 100000,"asset_id": 
    "1.3.0"},"quote": {"amount": 100000,"asset_id": "1.3.362"}},"whitelist_authorities":
    ["1.2.3973"],"blacklist_authorities": ["1.2.3977"],"whitelist_markets": [],"blacklist_markets": 
    [],"description": "{\"main\":\"\",\"market\":\"\"}","extensions": []} true
-   ``` 
+   ```
 ## Примечания
 На момент 03.10.2017 существует [баг](https://github.com/bitshares/bitshares-core/issues/314) с ssl в cli_wallet в macOS Sierra и Windows - не получается подключиться к public testnet. В Linux такой проблемы нет.
 ***
