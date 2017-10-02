@@ -41,7 +41,7 @@
    ```
    error: ‘HASH’ was not declared in this scope #define FC_GIT_REVISION_UNIX_TIMESTAMP HEAD-HASH-NOTFOUND
    ```
-   Для ее исправления закомментируйте секцию if else 
+   Для их исправления закомментируйте секцию if else 
    ```
    if(NOT hash)
      set(${_var} "HEAD-HASH-NOTFOUND" PARENT_SCOPE)
