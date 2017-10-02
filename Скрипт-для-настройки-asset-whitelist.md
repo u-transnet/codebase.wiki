@@ -22,7 +22,16 @@
    Команда `sha256sum boost_1_60_0.tar.bz2` служит для проверки валидности скачанного архива, ее вывод должен 
    совпадать с содержимым следующей закомментированной строки. 
    Если в вашей OS уже установлена версия Boost 1.57.0 и выше, то этот шаг можно пропустить.
-3. После установки всех зависимостей и загрузки исходников BitShares мы можем собрать cli_wallet. Для этого нужно 
+3. Для корректного последующего импорта private_key в cli_wallet необходимо в файле:
+   ```
+   ./libraries/chain/include/graphene/chain/config.hpp
+   ```
+   изменить значения констант на
+   ```
+   #define GRAPHENE_SYMBOL "TEST"
+   #define GRAPHENE_ADDRESS_PREFIX "TEST"
+   ```
+4. После установки всех зависимостей и загрузки исходников BitShares мы можем собрать cli_wallet. Для этого нужно 
    запустить cmake для конфигурации, а затем произвести сборку из исходников при помощи make.
    ```
    cmake -DBOOST_ROOT="$BOOST_ROOT" . 
@@ -53,7 +62,7 @@
    #define FC_GIT_REVISION_UNIX_TIMESTAMP 1496617993
    ```
    Выполните снова make и процесс сборки начнется с места ошибки.
-4. Запустите cli_wallet указав адрес ноды и chain_id для public_testnet в параметрах:
+5. Запустите cli_wallet указав адрес ноды и chain_id для public_testnet в параметрах:
    ```
    ./programs/cli_wallet/cli_wallet -s wss://node.testnet.bitshares.eu --chain-id 
    39f5e2ede1f8bc1a3a54a7914414e3779e33193f1f5693510e73cb7a87617447
@@ -63,7 +72,7 @@
    new >>> set_password qwerty12345
    locked >>> unlock qwerty12345
    ```
-5. Выполните настройку white_list и black_list для вашего asset:
+6. Выполните настройку white_list и black_list для вашего asset:
    Необходимо импортировать в cli_wallet private_key от аккаутна (в конкретном случае testdev2) выпустившего 
    asset.
    ```
@@ -74,3 +83,4 @@
 ***
 ### Источники и полезные статьи
 1. [Оригинальный туториал](http://docs.bitshares.org/testnet/public-testnet-howto.html)
+2. [Хак](https://bitsharestalk.org/index.php/topic,21079.15.html) с обходом ошибки импорта private_key в cli_wallet.
