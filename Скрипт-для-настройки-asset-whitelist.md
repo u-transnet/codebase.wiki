@@ -8,8 +8,7 @@
    sudo apt-get install gcc-4.9 g++-4.9 cmake make \ libbz2-dev libdb++-dev libdb-dev \ libssl-dev openssl 
    libreadline-dev \ autoconf libtool git
    ```
-3. Установка библиотеки Boost:
-   Если в вашей OS уже установлена версия Boost 1.57.0 и выше, то этот шаг можно пропустить.
+3. Если в вашей OS уже установлена версия Boost 1.57.0 и выше, то этот шаг можно пропустить.
    Библиотека Boost поставляемая с Ubuntu 15.04 устарела, необходимо скачать и установить Boost 1.60.0.
    ```
    export BOOST_ROOT=$HOME/opt/boost_1_60_0 
