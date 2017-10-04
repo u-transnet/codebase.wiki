@@ -2,17 +2,24 @@
 ## Процесс развертки faucet "tapin"
 ```
 cd tapin
-
 sudo apt-get update
 sudo apt-get install python3-pip
 pip3 install --upgrade pip
 sudo pip3 install --no-cache-dir -r requirements.txt
 sudo pip3 install --no-cache-dir uwsgi
-
 python3 manage.py install
-
-python3 manage.py runserver
-
+python3 manage.py runserver --host=0.0.0.0
+```
+```
+[program:faucet]
+user=pma
+directory=/home/pma/faucet/tapin                      
+command=python3 /home/pma/faucet/tapin/manage.py runserver --host=0.0.0.0
+stdout_logfile=/var/log/supervisor/faucet_out.log
+stderr_logfile=/var/log/supervisor/faucet_err.log
+autostart=false
+autorestart=true
+numprocs=1
 ```
 ***
 ### Полезные ссылки
