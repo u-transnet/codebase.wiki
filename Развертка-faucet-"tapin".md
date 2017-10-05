@@ -21,6 +21,33 @@ autostart=false
 autorestart=true
 numprocs=1
 ```
+http://188.166.90.74:5000/api/v1/accounts
+POST
+```
+{
+    "account" :
+    {
+        "active_key" : "",
+        "memo_key" : "",
+        "owner_key" : "",
+        "name" : ""
+    }
+}
+```
+```
+{
+    "account" :
+    {
+        "active_key" : "",
+        "memo_key" : "",
+        "owner_key" : "",
+        "name" : "",
+        "registrar" : "",
+        "referrer" : "",
+        "referrer_percent" : ""
+    }
+}
+```
 ***
 ### Полезные ссылки
 * [Faucet "tapin"](https://github.com/denis4net/tapin)
@@ -29,6 +56,7 @@ numprocs=1
 ***
 ### Draft
 и в nginx - останется только прописать что то вроде
+```
 location /api
   {
           if ($request_method = 'OPTIONS') {
@@ -51,3 +79,4 @@ location /api
           proxy_cache_bypass $http_upgrade;
           proxy_pass http://127.0.0.1:9090/api;
         }
+```
