@@ -31,7 +31,7 @@ Method: `POST`
         "active_key" : "",
         "memo_key" : "",
         "owner_key" : "",
-        "name" : ""
+        "name" : "qwerty131313"
     }
 }
 ```
