@@ -42,10 +42,10 @@ Method: `POST`
         "active_key" : "",
         "memo_key" : "",
         "owner_key" : "",
-        "name" : "",
+        "name" : "qwerty131313",
         "registrar" : "",
         "referrer" : "",
-        "referrer_percent" : ""
+        "referrer_percent" : 50
     }
 }
 ```
