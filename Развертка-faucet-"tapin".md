@@ -21,7 +21,7 @@ autostart=false
 autorestart=true
 numprocs=1
 ```
-http://188.166.90.74:5000/api/v1/accounts
+http://188.166.90.74:5000/api/v1/accounts  
 POST
 ```
 {
