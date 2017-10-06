@@ -54,6 +54,8 @@ Method: `POST`
 * [Faucet "tapin"](https://github.com/denis4net/tapin)
 * [Faucet RuDEX](https://github.com/blckchnd/tapin)
 * [Faucet Peerplays](https://github.com/PBSA/faucet)
+* [Процесс регистрации аккаунта в BitShares изнутри](http://docs.bitshares.org/bitshares/tutorials/account-create.html)
+* [Документация pybitshares, метод `create_account`](http://docs.pybitshares.com/en/latest/bitshares.html)
 ***
 ### Draft
 и в nginx - останется только прописать что то вроде
