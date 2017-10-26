@@ -5,6 +5,7 @@
     git clone https://github.com/bitshares/bitshares-2
     cd bitshares-2
     git submodule update --init --recursive
+    cd ..
     ```
 2. Далее понадобится установить все необходимые зависимости для чистой установки на Ubuntu 14.04 LTS.
     ```
