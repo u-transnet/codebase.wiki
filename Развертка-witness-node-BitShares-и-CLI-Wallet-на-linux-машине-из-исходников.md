@@ -60,7 +60,7 @@ Ubuntu 15.04 использует gcc 5, который имеет c++11 ABI п�
 CC=gcc-4.9 CXX=g++-4.9 cmake .
 ```
 ### Процесс обновления
-Для того, чтобы обновить вашу ноду, нужно выполнить следующие команды:  
+Для того, чтобы обновить вашу ноду, нужно выполнить следующие команды (для обновления только клиента кошелька вам следует пропустить команду `make witness_node`):  
 ```
 cd ~/bitshares-2
 git fetch
@@ -79,7 +79,7 @@ make cli_wallet
 ```
 ./programs/witness_node/witness_node --rpc-endpoint="0.0.0.0:8090"
 ```
-Мы открыли порт 8090 и теперь он доступен через Интернет (за исключением ситуаций, связанных с router/firewall). Если вы хотите оставить его доступным только локально с данной машины, следует использовать `"localhost:8090"`.  
+Мы открыли порт 8090 и теперь он доступен через Интернет (за исключением ситуаций, связанных с router/firewall). Это вполне безопасно до тех пор, пока ваши приватные ключи не задействованы в процессе работы ноды (пока ваша нода не производит блоки). Если все же вы хотите оставить RPC интерфейс доступным только локально с данной машины, следует использовать `"localhost:8090"`.    
 Стоит учитывать, что понадобится некоторое время, чтобы ваша нода синхронизировалась с сетью.
 ### Файл конфигурации BitShares и рабочая директория
 Нода принимает дополнительный параметр `–data-dir` для определения рабочей директории, где хранится конфигурация, блокчейн и локальные базы данных (по умолчанию это директория `witness_node_data_dir`, которая будет автоматически создана со стандартным файлом конфигурации, если его нет).  
@@ -144,10 +144,10 @@ witness-id = "1.6.10"
 private-key = ["BTS7vQ7GmRSJfDHxKdBmWMeDMFENpmHWKn99J457BNApiX1T5TNM8","5JGi7DM7J8fSTizZ4D9roNgd8dUc5pirUe9taxYCUUsnvQ4zCaQ"]
 ```
 ## Draft
-* This will open the port 8090 for global queries only. Since the witness node only maintains the blockchain and (unless you are an actively block producing witness) no private keys are involved, it is safe to expose your witness to the internet.
 * When restarting the witness node, it may be required to append the –replay-blockchain parameter to regenerate the local (in-memory) blockchain state.
 ***
 ### Источники и полезные статьи
 * [Оригинальный туториал на английском](http://docs.bitshares.org/bitshares/tutorials/full-node-usage.html)  
+* [Туториал по сборке и использованию кошелька](http://docs.bitshares.org/bitshares/tutorials/cli-wallet-usage.html)  
 * [Параметры конфигурации](http://docs.bitshares.org/integration/apps/node.html)  
 * [Как начать генерировать блоки](http://docs.bitshares.org/bitshares/tutorials/witness-create.html)  
