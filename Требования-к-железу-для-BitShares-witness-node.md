@@ -1,16 +1,13 @@
 ## Требования по процессору
-Специальных требований нет, Intel Core i7 или аналогичная производительность. Требований к многопоточности как таковых нет, поэтому сильно увлекаться мультиядерными вариантами смысле нет. 
-
+Специальных требований нет, лучше взять с запасом по производительности что-то из серии Intel Core i7. Требований к многопоточности как таковых нет, поэтому сильно увлекаться мультиядерными вариантами на большое число ядер (>=8) смысла нет. 
 ## Требования по RAM
-Для узла, работающего с полной историей транзакций (full node) - желательно 48-64GB RAM, для узла, не хранящего всю историю, можно начинать с 8GB (прийдется включить swap), желательно 16GB
-
+Для узла, работающего с полной историей транзакций (full node) - желательно 48-64GB RAM, для узла, не хранящего всю историю, можно начинать с 8GB (придется включить swap на всякий случай), желательно все же хотя бы 16GB исходя из рекомендации в статье _How to Run a Block-producing Witness_.
 ## Требования к объему HDD/SSD
-Желательно 64-128GB SSD 
-
+Желательно 64-128GB SSD. Стоит учитывать, что swap серьезно сокращает срок службы SSD диска. Возможно, swap следует вынести на HDD, но это серьезно замедлит работу.
+## Оптимальное решение для старта
+Для старта ноды BitShares вполне достаточным будет арендовать droplet на [DigitalOcean](https://www.digitalocean.com/) c 8GB RAM и 80GB SSD, включить на нем SWAP 20GB про запас, оставшихся 60GB хватит на хранение файлов. Дабы нода не вылезала за пределы RAM, следует ограничить историю операций на каждого пользователя до 1000 `--max-ops-per-account 1000` и отключить хранение записей в двух форматах `--partial-operations true`.
 ***
 ### Источники и полезные статьи
-* [Уменьшение объемов памяти, потребляемой нодой](https://github.com/bitshares/bitshares-core/wiki/Memory-reduction-for-nodes)
-
-* [Verbaltech2 - BitShares Witness Report - Monthly Update](https://steemit.com/bitshares/@full-steem-ahead/6hicaa-verbaltech2-bitshares-witness-report-monthly-update)
-
-* [Howto Run a Block-producing Witness](http://docs.bitshares.org/bitshares/tutorials/witness-howto.html)
+* [Уменьшение объемов памяти, потребляемой нодой](https://github.com/bitshares/bitshares-core/wiki/Memory-reduction-for-nodes)  
+* [Verbaltech2 - BitShares Witness Report - Monthly Update](https://steemit.com/bitshares/@full-steem-ahead/6hicaa-verbaltech2-bitshares-witness-report-monthly-update)  
+* [How to Run a Block-producing Witness](http://docs.bitshares.org/bitshares/tutorials/witness-howto.html)  
