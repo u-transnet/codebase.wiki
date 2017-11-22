@@ -66,7 +66,7 @@ Content-Type: application/json
     }
 }
 ```
-Так же возможно указание дополнительных параметров referrer и referrer_percent (последний доступен в форке _Faucet RuDEX_):
+Так же возможно указание дополнительных параметров `referrer` и `referrer_percent` (последний доступен в форке _Faucet RuDEX_):
 ```
 {
     "account" :
