@@ -33,6 +33,7 @@
     ```
     В дальнейшем через `proxy_pass` возможно задавать сразу нескольких узлов для распределения нагрузки.  
     Полный пример конфигурации nginx для сервера, где работает узел с faucet и GUI можно посмотреть в [README](https://github.com/u-transnet/utransnet-faucet/blob/master/README.md) нашего форка [репозитория](https://github.com/u-transnet/utransnet-faucet) faucet "tapin".
+3. Теперь узел доступен по url `wss://yourdomain:port/ws`.
 ***
 ### Источники и полезные статьи
 * [Наш форк faucet "tapin"](https://github.com/u-transnet/utransnet-faucet)  
