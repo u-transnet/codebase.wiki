@@ -1,6 +1,5 @@
-# Endpoint for websocket RPC to listen on
-rpc-endpoint = 127.0.0.1:8090
-
+Узел он же witness_node имеет возможность открывать RPC интерфейс с TLS шифрованием при помощи параметров `rpc-tls-endpoint`, `server-pem` и `server-pem-password`. задаются они параметрами при запуске или же в `config.ini` файле в data директории:
+```
 # Endpoint for TLS websocket RPC to listen on
 # rpc-tls-endpoint =
 
@@ -9,10 +8,18 @@ rpc-endpoint = 127.0.0.1:8090
 
 # Password for this certificate
 # server-pem-password =
-
+```
+Но данный подход не очень приветствуется из-за безопасности, поэтому лучше запускать узел с закрытым от внешней сети RPC интерфейсом без шифрования и проксировать на него зашифрованный web socket через nginx. Данный подход дает общую точку входа как на узел так и на faucet и дает врозможность балансировать нагрузку между узлами силами nginx в будущем.  
+Для начала давайте убедимся, что RPC интерфейс узла закрыт от внешней сети:
+```
+# Endpoint for websocket RPC to listen on
+rpc-endpoint = 127.0.0.1:8090
+```
+Теперь, для того чтобы nginx начал проксировать, нужно добавить правило в конфигурацию (в ту ее часть, которая относится к SSL порту, обычно это 443 порт):
+```
 location ~ /ws/? {
     access_log on;
-    proxy_pass http://websockets;
+    proxy_pass http://localhost:8090;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_set_header Host $host;
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -22,5 +29,6 @@ location ~ /ws/? {
     proxy_next_upstream     error timeout invalid_header http_500;
     proxy_connect_timeout   2;
 }
-
-https://github.com/u-transnet/utransnet-faucet
+```
+В дальнейшем через `proxy_pass` возможно задавать сразу нескольких узлов для распределения нагрузки.  
+Полный пример конфигурации nginx для сервера, где работает узел с faucet можно посмотреть в [README](https://github.com/u-transnet/utransnet-faucet/blob/master/README.md) нашего форка [репозитория](https://github.com/u-transnet/utransnet-faucet) faucet.
