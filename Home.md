@@ -1,1 +1,1 @@
-Welcome to the codebase wiki!
+Тут собрана вся документация по развертке blockchains, APIs, wallets.
