@@ -1,8 +1,8 @@
 ## Процесс установки faucet "tapin"
 1. Для начала подтянем исходники из репозитория на GitHub при помощи git.
     ```
-    git clone --recursive https://github.com/denis4net/tapin
-    cd tapin
+    git clone --recursive https://github.com/u-tech-bitshares/faucet.git
+    cd faucet
     ```
 2. Далее понадобится установить все необходимые зависимости
     ```
@@ -82,7 +82,7 @@ Content-Type: application/json
 ```
 ***
 ### Источники и полезные статьи
-* [Faucet "tapin"](https://github.com/denis4net/tapin)
+* [Faucet u-tech](https://github.com/u-tech-bitshares/faucet)
 * [Faucet RuDEX](https://github.com/blckchnd/tapin)
 * [Faucet Peerplays](https://github.com/PBSA/faucet)
 * [Процесс регистрации аккаунта в BitShares изнутри](http://docs.bitshares.org/bitshares/tutorials/account-create.html)
