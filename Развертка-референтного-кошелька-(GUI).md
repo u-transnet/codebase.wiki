@@ -47,7 +47,7 @@ npm start
 2. Собираем image:
     ```
     cd dockerfiles/bitshares-ui
-    docker build -t bitshares-ui:alpine
+    docker build -t bitshares-ui:alpine .
     ```
 3. Запускаем контейнер:
     ```
