@@ -44,6 +44,33 @@ location /api {
     uwsgi_pass unix:/tmp/faucet.sock;
 }
 ```
+## Развертка через Docker
+Процесс развертки faucet заметно упрощается при помощи [Docker](https://www.docker.com/): 
+1. Выкачиваем репозиторий с Dockerfile:
+    ```
+    git checkout https://github.com/u-tech-bitshares/dockerfiles.git
+    ```
+2. Собираем image:
+    ```
+    cd dockerfiles/faucet
+    docker build -t faucet:alpine .
+    ```
+3. Запускаем контейнер:
+    ```
+    docker run --name faucet -d -p 127.0.0.1:10090:9090 faucet:alpine
+    ```
+    Для последующих остановки и запуска контейнера используйте команды:
+    ```
+    docker stop faucet
+    docker start faucet
+    ```
+4. Заворачиваем необходимые пути и порты через nginx на `127.0.0.1:10090`:
+    ```
+    location /api {
+        include uwsgi_params;
+        uwsgi_pass 127.0.0.1:10090;
+    }
+    ```
 ## Проверяем работоспособность
 Faucet "tapin" принимает запрос с параметрами:
 ```
