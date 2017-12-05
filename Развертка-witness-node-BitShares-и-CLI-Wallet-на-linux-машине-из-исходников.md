@@ -131,7 +131,11 @@ sudo supervisorctl stop bitshares_node
     cd dockerfiles/bitshares-core
     docker build -t bitshares-2:ubuntu .
     ```
-3. Запускаем контейнер:
+3. Запускаем контейнер, закрыв RPC интерфейс от внешней сети:
+    ```
+    docker run --name bts-node -d -p 127.0.0.1:8090:8090 -p 9090:9090 bitshares-2:ubuntu
+    ```
+    Или оставив его открытым:
     ```
     docker run --name bts-node -d -p 8090:8090 -p 9090:9090 bitshares-2:ubuntu
     ```
@@ -140,6 +144,7 @@ sudo supervisorctl stop bitshares_node
     docker stop bts-node
     docker start bts-node
     ```
+4. Заворачиваем необходимые пути и порты через nginx на 127.0.0.1:8090 в случае, если RPC интерфейс закрыт от внешней сети и нужно его открыть.
 ## Включение генерации блоков
 Для того, чтобы нода могла генерировать блоки, нужно добавить два параметра в ее конфигурацию:
 * `witness-id`
