@@ -1,7 +1,7 @@
 ## Процесс установки faucet "tapin"
 1. Для начала подтянем исходники из репозитория на GitHub при помощи git.
     ```
-    git clone --recursive https://github.com/u-tech-bitshares/faucet.git
+    git clone https://github.com/u-tech-bitshares/faucet.git
     cd faucet
     ```
 2. Далее понадобится установить все необходимые зависимости
