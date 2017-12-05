@@ -42,7 +42,7 @@ npm start
 Процесс развертки референтного кошелька заметно упрощается при помощи [Docker](https://www.docker.com/): 
 1. Выкачиваем репозиторий с Dockerfile:
     ```
-    git checkout https://github.com/u-tech-bitshares/dockerfiles.git
+    git clone https://github.com/u-tech-bitshares/dockerfiles.git
     ```
 2. Собираем image:
     ```
