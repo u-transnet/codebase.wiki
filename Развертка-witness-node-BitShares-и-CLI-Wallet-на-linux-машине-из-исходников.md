@@ -129,11 +129,11 @@ sudo supervisorctl stop bitshares_node
 2. Собираем image:
     ```
     cd dockerfiles/bitshares-core
-    docker build -t bts-node:ubuntu .
+    docker build -t bitshares-2:ubuntu .
     ```
 3. Запускаем контейнер:
     ```
-    docker run --name bts-node -d -p 8090:8090 -p 9090:9090 bts-node:ubuntu
+    docker run --name bts-node -d -p 8090:8090 -p 9090:9090 bitshares-2:ubuntu
     ```
     Для последующих остановки и запуска контейнера используйте команды:
     ```
