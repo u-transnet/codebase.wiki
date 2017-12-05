@@ -120,6 +120,26 @@ sudo supervisorctl start bitshares_node
 sudo supervisorctl status
 sudo supervisorctl stop bitshares_node
 ```
+## Развертка через Docker
+Процесс развертки узла заметно упрощается при помощи [Docker](https://www.docker.com/): 
+1. Выкачиваем репозиторий с Dockerfile:
+    ```
+    git checkout https://github.com/u-tech-bitshares/dockerfiles.git
+    ```
+2. Собираем image:
+    ```
+    cd dockerfiles/bitshares-core
+    docker build -t bts-node:ubuntu .
+    ```
+3. Запускаем контейнер:
+    ```
+    docker run --name bts-node -d -p 8090:8090 -p 9090:9090 bts-node:ubuntu
+    ```
+    Для последующих остановки и запуска контейнера используйте команды:
+    ```
+    docker stop bts-node
+    docker start bts-node
+    ```
 ## Включение генерации блоков
 Для того, чтобы нода могла генерировать блоки, нужно добавить два параметра в ее конфигурацию:
 * `witness-id`
