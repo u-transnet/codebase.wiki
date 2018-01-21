@@ -11,3 +11,4 @@
 * [How to Run a Block-producing Witness](http://docs.bitshares.org/bitshares/tutorials/witness-howto.html)
 * [Уменьшение объемов памяти, потребляемой нодой](https://github.com/bitshares/bitshares-core/wiki/Memory-reduction-for-nodes)  
 * [Verbaltech2 - BitShares Witness Report - Monthly Update](https://steemit.com/bitshares/@full-steem-ahead/6hicaa-verbaltech2-bitshares-witness-report-monthly-update)    
+* [[Witness Proposal] - South Africa](http://bitsharestalk.org/index.php?topic=25461.0) - реальный кейс добавления нового заверителя в бч BTS
