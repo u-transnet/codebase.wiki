@@ -13,7 +13,7 @@
     sudo apt-get install gcc-4.9 g++-4.9 cmake make \
                          libbz2-dev libdb++-dev libdb-dev \
                          libssl-dev openssl libreadline-dev \
-                         autoconf libtool git
+                         autoconf libtool git libcurl4-openssl-dev
     ```
 3. Для сборки ноды нам потребуется библиотека boost версии 1.57.0.  
 В связи с тем, что с Ubuntu 15.04 поставляется слишком старая версия данной библиотеки, её придется установить руками. Стоит заметить, что boost 1.58.0 требует C++14 в связи с чем не может быть собран на Ubuntu LTS.
