@@ -12,3 +12,5 @@
 * [Уменьшение объемов памяти, потребляемой нодой](https://github.com/bitshares/bitshares-core/wiki/Memory-reduction-for-nodes)  
 * [Verbaltech2 - BitShares Witness Report - Monthly Update](https://steemit.com/bitshares/@full-steem-ahead/6hicaa-verbaltech2-bitshares-witness-report-monthly-update)    
 * [[Witness Proposal] - South Africa](http://bitsharestalk.org/index.php?topic=25461.0) - реальный кейс добавления нового заверителя в бч BTS (начало дек. 2017 и очень познавательно в целом)
+
+* [Рассуждения о хостингах (пост на Medium)](https://medium.com/@robaboukhalil/a-tale-of-two-clouds-amazon-vs-google-4f2520516a38)
