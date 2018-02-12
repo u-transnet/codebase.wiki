@@ -14,3 +14,5 @@
 * [[Witness Proposal] - South Africa](http://bitsharestalk.org/index.php?topic=25461.0) - реальный кейс добавления нового заверителя в бч BTS (начало дек. 2017 и очень познавательно в целом)
 
 * [Рассуждения о хостингах (пост на Medium)](https://medium.com/@robaboukhalil/a-tale-of-two-clouds-amazon-vs-google-4f2520516a38)
+
+* [Havy duty witness](https://steemit.com/witness-category/@gtg/heavy-duty-witness-node-infrastructure)
